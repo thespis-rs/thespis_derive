@@ -47,8 +47,33 @@ pub fn derive_actor( input: TokenStream ) -> TokenStream
 	//
 	let expanded = quote!
 	{
-		impl #impl_generics thespis::Actor for #name #ty_generics #where_clause
+		impl #impl_generics ::thespis::Actor for #name #ty_generics #where_clause
 		{}
+	};
+
+	TokenStream::from( expanded )
+}
+
+
+/// Generate a basic impl of Message with [`()`] as return type.
+//
+#[ proc_macro_derive( Message ) ]
+//
+pub fn derive_message( input: TokenStream ) -> TokenStream
+{
+	let input = parse_macro_input!( input as DeriveInput );
+	let name  = input.ident;
+
+	let ( impl_generics, ty_generics, where_clause ) = input.generics.split_for_impl();
+
+	// The generated impl.
+	//
+	let expanded = quote!
+	{
+		impl #impl_generics ::thespis::Message for #name #ty_generics #where_clause
+		{
+			type Return = ();
+		}
 	};
 
 	TokenStream::from( expanded )
