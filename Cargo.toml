@@ -1,33 +1,29 @@
-# Auto-generated from "Cargo.yml"
-[build-dependencies]
-rustc_version = "^0.4"
+# Generated from Cargo.yml by the cargo-yml plugin. Do not edit by hand: change Cargo.yml instead.
 
-[dependencies]
-proc-macro2 = "^1"
-quote = "^1"
+[package]
+version = "0.1.0"
+name = "thespis_derive"
+edition = "2021"
+authors = ["Naja Melan <najamelan@autistici.org>"]
+description = "Derive macros for thespis traits"
+license = "Unlicense"
+homepage = "https://github.com/thespis-rs/thespis_derive"
+repository = "https://github.com/thespis-rs/thespis_derive"
+documentation = "https://docs.rs/thespis_derive"
+readme = "README.md"
+keywords = ["async", "futures", "actor", "thespis"]
+categories = ["asynchronous", "concurrency"]
 
-[dependencies.syn]
-features = ["full"]
-version = "^1"
+[package.metadata.docs.rs]
+all-features = true
 
 [lib]
 proc-macro = true
 
-[package]
-authors = ["Naja Melan <najamelan@autistici.org>"]
-categories = ["asynchronous", "concurrency"]
-description = "Derive macros for thespis traits"
-documentation = "https://docs.rs/thespis_derive"
-edition = "2021"
-homepage = "https://github.com/thespis-rs/thespis_derive"
-keywords = ["async", "futures", "actor", "thespis"]
-license = "Unlicense"
-name = "thespis_derive"
-readme = "README.md"
-repository = "https://github.com/thespis-rs/thespis_derive"
-version = "0.1.0"
+[dependencies]
+proc-macro2 = "1"
+syn = { version = "1", features = ["full"] }
+quote = "1"
 
-[package.metadata]
-[package.metadata.docs]
-[package.metadata.docs.rs]
-all-features = true
+[build-dependencies]
+rustc_version = "0.4"
